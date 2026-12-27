@@ -1,0 +1,1042 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="StudyFlow - Your personal academic management dashboard.">
+    <meta name="theme-color" content="#0b1220">
+
+    <title>StudyFlow | Student Dashboard</title>
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<main class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="brand"><div class="brand-icon">S</div><span>StudyFlow</span></div>
+        <h1 id="authTitle">Sign in</h1>
+        <form id="authForm">
+            <label class="auth-field">Your name
+                <input id="auth-name" type="text" maxlength="50" autocomplete="name" required>
+            </label>
+            <label class="auth-field">Email
+                <input id="auth-email" type="email" autocomplete="email" required>
+            </label>
+            <label class="auth-field">Password
+                <input id="auth-password" type="password" minlength="6" required>
+            </label>
+            <button type="submit" class="auth-submit" id="authSubmit">Sign in</button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status"></p>
+        <div class="auth-links">
+            <button type="button" data-mode="signup">Create an account</button>
+            <button type="button" data-mode="forgot">Forgot password?</button>
+            <button type="button" data-mode="signin">Back to sign in</button>
+        </div>
+    </div>
+</main>
+
+<div class="app-container" hidden>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>StudyFlow</span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="#dashboard" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="#timetable" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Timetable
+            </a>
+
+            <a href="#assignments" class="nav-link">
+                <span class="nav-icon">✓</span>
+                Assignments
+            </a>
+
+            <a href="#attendance" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Attendance
+            </a>
+
+            <a href="#goals" class="nav-link">
+                <span class="nav-icon">◎</span>
+                Study Goals
+            </a>
+
+            <a href="#calendar" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Calendar
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-card">
+                <div class="profile-avatar">S</div>
+                <div class="profile-info">
+                    <strong id="profileName">Student</strong>
+                    <span id="profileEmail">Academic workspace</span>
+                </div>
+            </div>
+            <p class="sync-status" id="syncStatus" role="status"></p>
+            <button type="button" class="sign-out" id="signOutButton">Sign out</button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                    type="button">
+                    ☰
+                </button>
+
+                <div>
+                    <p class="topbar-label">ACADEMIC WORKSPACE</p>
+                    <h2>Dashboard</h2>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="current-date" id="currentDate"></span>
+
+                <button class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Switch colour theme"
+                    type="button">
+                    <span id="themeIcon">☀</span>
+                </button>
+
+                <div class="topbar-avatar">S</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD SECTION -->
+
+        <section class="dashboard-content" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <p class="eyebrow">YOUR ACADEMIC OVERVIEW</p>
+                    <h1>Welcome back, <span id="welcomeName">Student</span> <span>✦</span></h1>
+
+                    <p class="welcome-description">
+                        Organise your studies, stay focused and keep making progress.
+                    </p>
+                </div>
+
+                <div class="semester-tag">
+                    <span class="status-dot"></span>
+                    Academic workspace
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Classes Today</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="classesTodayCount">0</h2>
+                    <p>Scheduled sessions</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Pending Assignments</span>
+                        <span class="stat-icon purple">✓</span>
+                    </div>
+                    <h2 id="dashboardPendingAssignments">0</h2>
+                    <p>Tasks to complete</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Overall Attendance</span>
+                        <span class="stat-icon green">◷</span>
+                    </div>
+                    <h2 id="dashboardAttendancePercentage">0%</h2>
+                    <p>Based on recorded attendance</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Active Study Goals</span>
+                        <span class="stat-icon orange">◎</span>
+                    </div>
+                    <h2 id="dashboardActiveGoals">0</h2>
+                    <p>Goals in progress</p>
+                </article>
+
+            </section>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <section class="dashboard-grid">
+
+                <!-- WEEKLY STUDY ACTIVITY -->
+
+                <article class="panel progress-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Weekly Study Activity</h3>
+                            <p>Your study hours throughout the week</p>
+                        </div>
+                        <span class="panel-tag">This week</span>
+                    </div>
+
+                    <div class="chart-placeholder">
+
+                        <div class="chart-bars" id="weeklyStudyChart">
+
+                            <p class="schedule-empty">
+                                Enter your study hours to view your activity.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="study-weekly-total">
+                        <span>Total study hours this week</span>
+                        <strong id="weeklyStudyTotal">0 hrs</strong>
+                    </div>
+
+                    <!-- MANUAL STUDY HOURS ENTRY -->
+
+                    <div class="study-hours-entry">
+
+                        <h4>Record Study Hours</h4>
+
+                        <p>
+                            Enter how many hours you studied on a particular day.
+                        </p>
+
+                        <form id="studyHoursForm">
+
+                            <div class="form-group">
+
+                                <label for="studyHoursDate">
+                                    Study Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="studyHoursDate"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="studyHoursValue">
+                                    Study Hours
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="studyHoursValue"
+                                    min="0"
+                                    max="24"
+                                    step="0.5"
+                                    placeholder="e.g. 2.5"
+                                    required
+                                >
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                                id="saveStudyHoursButton"
+                            >
+                                Save Study Hours
+                            </button>
+
+                        </form>
+
+                        <div id="studyHoursMessage" aria-live="polite"></div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TODAY'S SCHEDULE -->
+
+                <article class="panel schedule-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Today's Schedule</h3>
+                            <p>Your upcoming classes</p>
+                        </div>
+
+                        <a href="#timetable" class="text-link">View all</a>
+                    </div>
+
+                    <div class="schedule-list" id="todayScheduleList">
+                        <p class="schedule-empty">
+                            Loading today's schedule...
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- ASSIGNMENTS PREVIEW -->
+
+                <article class="panel assignments-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Upcoming Assignments</h3>
+                            <p>Keep track of your deadlines</p>
+                        </div>
+
+                        <a href="#assignments" class="text-link">View all</a>
+                    </div>
+
+                    <div class="assignment-list" id="dashboardAssignmentList">
+
+                        <p class="schedule-empty">
+                            No upcoming assignments.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- STUDY GOALS PREVIEW -->
+
+                <article class="panel goals-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Study Goals</h3>
+                            <p>Your personal learning targets</p>
+                        </div>
+
+                        <a href="#goals" class="text-link">View all</a>
+                    </div>
+
+                    <div id="dashboardGoalsList">
+
+                        <p class="schedule-empty">
+                            No study goals added yet.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- COPYRIGHT FOOTER -->
+
+            <footer class="app-footer">
+
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="footer-logo-icon">S</span>
+                        <span class="footer-logo-name">StudyFlow</span>
+                    </div>
+
+                    <p>Your personal academic management dashboard.</p>
+                </div>
+
+                <div class="footer-divider"></div>
+
+                <div class="footer-bottom">
+                    <p>
+                        © <span id="year"></span> StudyFlow. All rights reserved.
+                    </p>
+
+                    <p>Designed and developed for focused learning.</p>
+                </div>
+
+            </footer>
+
+        </section>
+
+
+        <!-- TIMETABLE SECTION -->
+
+        <section class="timetable-content" id="timetable">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow">ACADEMIC PLANNER</p>
+                    <h1>My Timetable <span>✦</span></h1>
+                    <p class="welcome-description">
+                        Organise your weekly classes and manage your schedule.
+                    </p>
+                </div>
+
+                <div class="semester-tag">
+                    <span class="status-dot"></span>
+                    Weekly schedule
+                </div>
+            </div>
+
+            <div class="timetable-toolbar">
+                <div>
+                    <h3>Weekly Schedule</h3>
+                    <p>Manage your lectures and practical sessions.</p>
+                </div>
+
+                <button class="primary-button" id="addClassButton" type="button">
+                    + Add Class
+                </button>
+            </div>
+
+            <section class="panel timetable-form-panel" id="classFormPanel" hidden>
+
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="classFormTitle">Add New Class</h3>
+                        <p>Enter the details of your class below.</p>
+                    </div>
+                </div>
+
+                <form id="classForm">
+
+                    <input type="hidden" id="classId">
+
+                    <div class="timetable-form-grid">
+
+                        <div class="form-field">
+                            <label for="subject">Subject Name</label>
+                            <input type="text" id="subject" placeholder="e.g. Mathematics" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="classDay">Day</label>
+                            <select id="classDay" required>
+                                <option value="">Select day</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="classType">Class Type</label>
+                            <select id="classType" required>
+                                <option value="Lecture">Lecture</option>
+                                <option value="Practical">Practical</option>
+                                <option value="Tutorial">Tutorial</option>
+                                <option value="Seminar">Seminar</option>
+                                <option value="Library">Library</option>
+                                <option value="Online Learning">Online Learning</option>
+                                <option value="Mentoring">Mentoring</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="classRoom">Room / Location</label>
+                            <input type="text" id="classRoom" placeholder="e.g. Room 204" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button" id="saveClassButton">
+                            Save Class
+                        </button>
+
+                        <button type="button" class="secondary-button" id="cancelClassButton">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="panel timetable-panel">
+
+                <div class="timetable-filter">
+                    <div>
+                        <h3>Class Schedule</h3>
+                        <p id="classCount">0 classes scheduled</p>
+                    </div>
+
+                    <select id="dayFilter" aria-label="Filter timetable by day">
+                        <option value="All">All Days</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+
+                <div id="timetableList" class="timetable-list">
+                    <div class="timetable-empty">
+                        <h3>No classes added yet</h3>
+                        <p>Use the Add Class button to create your first schedule.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ATTENDANCE MODULE -->
+
+        <section class="content-section attendance-content" id="attendance">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">ACADEMIC TRACKER</span>
+                    <h1>My Attendance ✦</h1>
+                    <p>Monitor your attendance and maintain your academic eligibility.</p>
+                </div>
+            </div>
+
+            <div class="attendance-rules">
+
+                <div class="attendance-rule-card">
+                    <span class="rule-label">Overall Requirement</span>
+                    <h2>75%</h2>
+                    <p>Minimum overall attendance required.</p>
+                </div>
+
+                <div class="attendance-rule-card">
+                    <span class="rule-label">Subject Requirement</span>
+                    <h2>50%</h2>
+                    <p>Minimum attendance required in every subject.</p>
+                </div>
+
+            </div>
+
+            <div class="attendance-summary">
+
+                <article class="stat-card">
+                    <span class="stat-label">Overall Attendance</span>
+                    <h2 id="attendancePercentage">0%</h2>
+                    <p>Across all subjects</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Overall Eligibility</span>
+                    <h2 id="overallEligibility">Pending</h2>
+                    <p id="overallEligibilityMessage">Record attendance to calculate.</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Classes Attended</span>
+                    <h2 id="classesAttended">0</h2>
+                    <p>Present classes</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Classes</span>
+                    <h2 id="totalAttendanceClasses">0</h2>
+                    <p>Recorded classes</p>
+                </article>
+
+            </div>
+
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Record Attendance</h2>
+                        <p>Mark your attendance for each subject.</p>
+                    </div>
+                </div>
+
+                <form id="attendanceForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="attendanceSubject">Subject</label>
+                            <select id="attendanceSubject" required>
+                                <option value="">Select Subject</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendanceDate">Date</label>
+                            <input type="date" id="attendanceDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendanceStatus">Attendance Status</label>
+                            <select id="attendanceStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="saveAttendanceButton">
+                        Save Attendance
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Subject-wise Attendance</h2>
+                        <p>Track your attendance percentage in every subject.</p>
+                    </div>
+                </div>
+
+                <div id="subjectAttendanceList">
+                    <p>Attendance records will appear here.</p>
+                </div>
+
+            </div>
+
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Eligibility Overview</h2>
+                        <p>Check whether you meet both attendance requirements.</p>
+                    </div>
+                </div>
+
+                <div id="attendanceEligibilityDetails">
+                    <p>Your eligibility will be calculated after recording attendance.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSIGNMENTS MODULE -->
+
+        <section class="content-section assignments-content" id="assignments">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">ACADEMIC TASK MANAGER</span>
+                    <h1>My Assignments ✦</h1>
+                    <p>Organise your coursework, track deadlines and monitor progress.</p>
+                </div>
+            </div>
+
+            <div class="assignment-summary">
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Assignments</span>
+                    <h2 id="totalAssignments">0</h2>
+                    <p>All recorded tasks</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Pending</span>
+                    <h2 id="pendingAssignments">0</h2>
+                    <p>Tasks to complete</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Completed</span>
+                    <h2 id="completedAssignments">0</h2>
+                    <p>Finished tasks</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Overdue</span>
+                    <h2 id="overdueAssignments">0</h2>
+                    <p>Past due date</p>
+                </article>
+
+            </div>
+
+            <div class="attendance-panel assignment-form-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Add New Assignment</h2>
+                        <p>Enter your assignment details.</p>
+                    </div>
+                </div>
+
+                <form id="assignmentForm">
+
+                    <input type="hidden" id="assignmentId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="assignmentTitle">Assignment Title</label>
+                            <input type="text" id="assignmentTitle"
+                                placeholder="e.g. Mathematics Worksheet" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignmentSubject">Subject Name</label>
+                            <input type="text" id="assignmentSubject"
+                                placeholder="Enter subject name (e.g. Mathematics-II)"
+                                required autocomplete="off" list="subjectOptions">
+                            <datalist id="subjectOptions"></datalist>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignmentDueDate">Due Date</label>
+                            <input type="date" id="assignmentDueDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignmentPriority">Priority</label>
+                            <select id="assignmentPriority" required>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-button" id="saveAssignmentButton">
+                            Save Assignment
+                        </button>
+
+                        <button type="button" class="secondary-button"
+                            id="cancelAssignmentButton" hidden>
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Assignment List</h2>
+                        <p>Manage and update your academic tasks.</p>
+                    </div>
+
+                    <select id="assignmentFilter" aria-label="Filter assignments">
+                        <option value="all">All Assignments</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <div id="assignmentList">
+                    <p>No assignments added yet.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDY GOALS MODULE -->
+
+        <section class="content-section goals-content" id="goals">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">PERSONAL PROGRESS TRACKER</span>
+                    <h1>My Study Goals ✦</h1>
+                    <p>Set learning targets, track your progress and stay consistent.</p>
+                </div>
+            </div>
+
+            <div class="goals-summary">
+
+                <article class="stat-card">
+                    <span class="stat-label">Total Goals</span>
+                    <h2 id="totalGoals">0</h2>
+                    <p>All created goals</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Active Goals</span>
+                    <h2 id="activeGoals">0</h2>
+                    <p>Goals in progress</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Completed Goals</span>
+                    <h2 id="completedGoals">0</h2>
+                    <p>Successfully achieved</p>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">Overdue Goals</span>
+                    <h2 id="overdueGoals">0</h2>
+                    <p>Past target date</p>
+                </article>
+
+            </div>
+
+            <div class="attendance-panel goal-form-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2 id="goalFormTitle">Create a New Goal</h2>
+                        <p>Define what you want to achieve.</p>
+                    </div>
+                </div>
+
+                <form id="goalForm">
+
+                    <input type="hidden" id="goalId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="goalTitle">Goal Title</label>
+                            <input type="text" id="goalTitle"
+                                placeholder="e.g. Complete Mathematics revision"
+                                required maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goalCategory">Category</label>
+                            <select id="goalCategory" required>
+                                <option value="Academic">Academic</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Personal Development">Personal Development</option>
+                                <option value="Exam Preparation">Exam Preparation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goalDeadline">Target Date</label>
+                            <input type="date" id="goalDeadline" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goalProgress">Initial Progress (%)</label>
+                            <input type="number" id="goalProgress"
+                                min="0" max="100" value="0" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalDescription">Goal Description</label>
+                        <textarea id="goalDescription"
+                            placeholder="Describe what you want to accomplish..."
+                            rows="3" maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-button" id="saveGoalButton">
+                            Save Goal
+                        </button>
+
+                        <button type="button" class="secondary-button"
+                            id="cancelGoalButton" hidden>
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Goals</h2>
+                        <p>Monitor and update your learning targets.</p>
+                    </div>
+
+                    <select id="goalFilter" aria-label="Filter study goals">
+                        <option value="all">All Goals</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <div id="goalList">
+                    <p>No study goals added yet.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR MODULE -->
+
+        <section class="content-section calendar-content" id="calendar">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">ACADEMIC SCHEDULER</span>
+                    <h1>My Calendar ✦</h1>
+                    <p>Manage your academic deadlines and important events.</p>
+                </div>
+            </div>
+
+
+            <!-- CALENDAR TOOLBAR -->
+
+            <div class="attendance-panel">
+
+                <div class="calendar-toolbar">
+
+                    <button type="button"
+                        id="previousMonth"
+                        class="secondary-button">
+                        ← Previous
+                    </button>
+
+                    <h2 id="calendarMonthYear">December 2026</h2>
+
+                    <button type="button"
+                        id="nextMonth"
+                        class="secondary-button">
+                        Next →
+                    </button>
+
+                </div>
+
+
+                <!-- WEEKDAY HEADINGS -->
+
+                <div class="calendar-weekdays">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                </div>
+
+
+                <!-- CALENDAR DATES -->
+
+                <div id="calendarGrid" class="calendar-grid">
+                    <!-- Dates generated using JavaScript -->
+                </div>
+
+            </div>
+
+
+            <!-- SELECTED DATE EVENTS -->
+
+            <div class="attendance-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2 id="selectedDateTitle">Selected Date</h2>
+                        <p>Assignments, goals and academic events.</p>
+                    </div>
+                </div>
+
+                <div id="calendarEvents">
+                    <p>Select a date to view its events.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Supabase library, your keys, then sign-in and sync (which starts the other scripts) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/storage.js"></script>
+
+</body>
+</html>
